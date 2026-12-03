@@ -90,8 +90,8 @@ final class LaptopPanelView: UIView {
             rows.append(keys)
         }
         // the up/down arrows share the cell between left and right
-        rows[5][7].isHidden = true
-        rows[5][7].widthUnits = 1
+        arrowCell.isHidden = true
+        arrowCell.widthUnits = 1
         addSubview(arrowUp); addSubview(arrowDown)
 
         padSurface.backgroundColor = UIColor(white: 0.82, alpha: 1)
@@ -108,6 +108,9 @@ final class LaptopPanelView: UIView {
         for k in allKeys() { k.owner = self }
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    /// The empty cell between ◀ and ▶ (the up/down arrows sit on top of it); always the last row's second-to-last key.
+    private var arrowCell: KeyView { rows[rows.count - 1][rows[rows.count - 1].count - 2] }
 
     private func allKeys() -> [KeyView] { barKeys + rows.flatMap { $0 } + [arrowUp, arrowDown] }
 
@@ -173,7 +176,7 @@ final class LaptopPanelView: UIView {
             y += rh
         }
         // Up/down arrows: halves of the placeholder cell
-        let cell = rows[5][7].frame
+        let cell = arrowCell.frame
         arrowUp.frame = CGRect(x: cell.minX, y: cell.minY, width: cell.width, height: cell.height / 2 - 1)
         arrowDown.frame = CGRect(x: cell.minX, y: cell.minY + cell.height / 2 + 1, width: cell.width, height: cell.height / 2 - 1)
 
