@@ -90,8 +90,8 @@ final class LaptopPanelView: UIView {
             rows.append(keys)
         }
         // the up/down arrows share the cell between left and right
-        rows[6][7].isHidden = true
-        rows[6][7].widthUnits = 1
+        rows[5][7].isHidden = true
+        rows[5][7].widthUnits = 1
         addSubview(arrowUp); addSubview(arrowDown)
 
         padSurface.backgroundColor = UIColor(white: 0.82, alpha: 1)
@@ -173,7 +173,7 @@ final class LaptopPanelView: UIView {
             y += rh
         }
         // Up/down arrows: halves of the placeholder cell
-        let cell = rows[6][7].frame
+        let cell = rows[5][7].frame
         arrowUp.frame = CGRect(x: cell.minX, y: cell.minY, width: cell.width, height: cell.height / 2 - 1)
         arrowDown.frame = CGRect(x: cell.minX, y: cell.minY + cell.height / 2 + 1, width: cell.width, height: cell.height / 2 - 1)
 
